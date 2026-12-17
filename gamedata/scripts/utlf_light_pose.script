@@ -1,5 +1,7 @@
 local session
 local EVENT = "world_light_pose"
+-- Disabled for native HUD light evaluation (xray-monolith #747).
+local ENABLE_HUD_LIGHT_WORKAROUND = false
 
 local function offset_transform(attachment)
     local position = attachment:get_position()
@@ -125,6 +127,10 @@ end
 
 function start(weapon_profile, item_section, item_direction)
     stop()
+    if not ENABLE_HUD_LIGHT_WORKAROUND then
+        return
+    end
+
     local s = utlf_core.get_state()
     if not s.profile.hud_mode then
         return
